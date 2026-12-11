@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SME360 - Business Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">S</div>
+        <div>
+          <strong>SME360</strong>
+          <small>Manage Smarter. Grow Faster</small>
+        </div>
+      </div>
+
+      <nav>
+        <button class="nav-btn active" data-section="dashboard">Dashboard</button>
+        <button class="nav-btn" data-section="sales">Sales</button>
+        <button class="nav-btn" data-section="expenses">Expenses</button>
+        <button class="nav-btn" data-section="customers">Customers</button>
+        <button class="nav-btn" data-section="inventory">Inventory</button>
+        <button class="nav-btn" data-section="expiry" data-title="Expiry Date Tracker">Expiry Date Tracker</button>
+        <button class="nav-btn" data-section="reports">Reports</button>
+        <button class="nav-btn" data-section="predictions">Predictions</button>
+        <button class="nav-btn" data-section="notifications">Notifications <span id="notificationBadge" class="badge hidden">0</span></button>
+        <button class="nav-btn" data-section="priceAgent">Price Agent</button>
+        <!-- ...existing code... -->
+<button class="nav-btn" data-section="sales">Sales</button>
+<a class="nav-btn" href="invoice/invoice.html" style="display:block; text-decoration:none;"> Invoices</a>
+
+<!-- ...existing code... -->
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="resetData" class="danger-link">Reset demo data</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="pageTitle">Dashboard</h1>
+          <p>Here is an Overview of your business performance.</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-btn" id="notificationButton" title="Notifications">🔔</button>
+          <span id="businessName">My Business</span>
+        </div>
+      </header>
+
+      <section id="dashboard" class="section active">
+        <div class="section-header">
+          <div><h2>Business outlook</h2><p>Project your sales, expenses, and profit.</p></div>
+          <button class="primary-btn" data-go="predictions">View predictions</button>
+        </div>
+        <div class="cards">
+          <div class="card"><span>Today's Sales</span><strong id="todaySales">UGX 0</strong></div>
+          <div class="card"><span>Today's Expenses</span><strong id="todayExpenses">UGX 0</strong></div>
+          <div class="card"><span>Estimated Profit</span><strong id="todayProfit">UGX 0</strong></div>
+          <div class="card warning-card"><span>Total debt owed</span><strong id="outstandingCredit">UGX 0</strong></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-header"><h2>Low Stock</h2><button class="small-btn" data-go="inventory">Manage</button></div>
+            <div id="dashboardLowStock"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-header"><h2>Recent Transactions</h2></div>
+            <div id="recentTransactions"></div>
+          </div>
+        </div>
+        <div class="panel debt-reminders-panel">
+          <div class="panel-header"><h2>Debt reminders</h2><button class="small-btn" data-go="customers">View all debts</button></div>
+          <div id="dashboardDebtReminders"></div>
+        </div>
+      </section>
+
+      <section id="sales" class="section">
+        <div class="section-header"><div><h2>Sales</h2><p>Record sales and credit transactions.</p></div><button class="primary-btn" id="openSaleModal">+ Record Sale</button></div>
+        <div class="panel"><div id="salesTable"></div></div>
+      </section>
+
+      <section id="expenses" class="section">
+        <div class="section-header"><div><h2>Expenses</h2><p>Track business spending.</p></div><button class="primary-btn" id="openExpenseModal">+ Add Expense</button></div>
+        <div class="panel"><div id="expensesTable"></div></div>
+      </section>
+
+      <section id="customers" class="section">
+        <div class="section-header"><div><h2>Customers & Debts</h2><p>Credit sales add to a customer's balance. Record payments here to reduce what they owe.</p></div><button class="primary-btn" id="openCustomerModal">+ Add Customer</button></div>
+        <div class="panel"><div id="customersTable"></div></div>
+      </section>
+
+      <section id="inventory" class="section">
+        <div class="section-header"><div><h2>Inventory</h2><p>Set individual stock-alert levels for each product.</p></div><button class="primary-btn" id="openProductModal">+ Add Product</button></div>
+        <div class="panel"><div id="inventoryTable"></div></div>
+      </section>
+
+      <section id="expiry" class="section">
+        <div class="section-header"><div><h2>Expiry Date Tracker</h2><p>Monitor batches and the dates products expire.</p></div><button class="primary-btn" id="openExpiryModal">+ Track Item</button></div>
+        <div class="cards">
+          <div class="card"><span>Tracked items</span><strong id="expiryTrackedCount">0</strong></div>
+          <div class="card warning-card"><span>Expiring in 30 days</span><strong id="expirySoonCount">0</strong></div>
+          <div class="card"><span>Expired</span><strong id="expiryExpiredCount">0</strong></div>
+        </div>
+        <div class="panel"><div id="expiryTable"></div></div>
+      </section>
+
+      <section id="reports" class="section">
+        <div class="section-header"><div><h2>Reports</h2><p>A simple financial overview based on recorded transactions.</p></div></div>
+        <div class="cards">
+          <div class="card"><span>Total Sales</span><strong id="reportSales">UGX 0</strong></div>
+          <div class="card"><span>Total Expenses</span><strong id="reportExpenses">UGX 0</strong></div>
+          <div class="card"><span>Gross Recorded Profit</span><strong id="reportProfit">UGX 0</strong></div>
+          <div class="card"><span>Outstanding Credit</span><strong id="reportCredit">UGX 0</strong></div>
+        </div>
+        <div class="grid-2 report-graphs">
+          <div class="panel">
+            <h3>Sales &amp; expenses by month</h3>
+            <div class="chart-legend"><span><i class="legend-swatch sales-swatch"></i>Sales</span><span><i class="legend-swatch expenses-swatch"></i>Expenses</span></div>
+            <div id="monthlyReport" class="monthly-chart"></div>
+          </div>
+          <div class="panel">
+            <h3>Sales by payment method</h3>
+            <div id="paymentReport" class="payment-chart"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="predictions" class="section">
+        <div class="section-header prediction-header">
+          <div><h2>Business predictions</h2><p>A simple run-rate estimate from your recorded activity.</p></div>
+          <label class="prediction-period">Forecast period
+            <select id="predictionHorizon" aria-label="Forecast period">
+              <option value="30">30 days</option>
+              <option value="90" selected>90 days</option>
+              <option value="180">180 days</option>
+            </select>
+          </label>
+        </div>
+        <div id="predictionSummary" class="prediction-summary"></div>
+        <div class="cards prediction-cards">
+          <div class="card"><span>Projected sales</span><strong id="predictedSales">-</strong></div>
+          <div class="card"><span>Projected expenses</span><strong id="predictedExpenses">-</strong></div>
+          <div class="card"><span>Estimated profit</span><strong id="predictedProfit">-</strong></div>
+          <div class="card warning-card"><span>Current customer debt</span><strong id="predictionCredit">UGX 0</strong></div>
+        </div>
+        <div class="panel prediction-advice-panel">
+          <h3>Business advice</h3>
+          <div id="predictionAdvice" class="prediction-advice"></div>
+        </div>
+      </section>
+
+      <section id="notifications" class="section">
+        <div class="section-header"><div><h2>Notifications</h2><p>Low-stock alerts generated from your chosen thresholds.</p></div><button class="secondary-btn" id="markRead">Mark all as read</button></div>
+        <div class="panel"><div id="notificationsList"></div></div>
+      </section>
+
+      <section id="priceAgent" class="section">
+        <div class="section-header">
+          <div><h2>Price Agent</h2><p>Ask for a product price, availability, or quantity total.</p></div>
+        </div>
+        <div class="panel agent-panel">
+          <div id="agentMessages" class="agent-messages" aria-live="polite">
+            <div class="agent-message assistant">
+              <strong>Price Agent</strong>
+              <div>Ask me, for example: “What is the price of sugar?” or “How much for 5 cement?”</div>
+            </div>
+          </div>
+          <form id="agentForm" class="agent-form">
+            <input id="agentInput" autocomplete="off" placeholder="Ask about a product price..." aria-label="Ask Price Agent">
+            <button class="primary-btn" type="submit">Ask</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <button id="agentLauncher" class="agent-launcher" type="button" aria-label="Open Price Agent" title="Ask Price Agent">💬</button>
+  <aside id="agentPopup" class="agent-popup hidden" aria-label="Price Agent chat">
+    <div class="agent-popup-header">
+      <div><strong>Price Agent</strong><small>Uses your inventory prices</small></div>
+      <button id="closeAgentPopup" type="button" aria-label="Close Price Agent">×</button>
+    </div>
+    <div id="popupAgentMessages" class="agent-messages">
+      <div class="agent-message assistant">
+        <strong>Price Agent</strong>
+        <div>Ask me about a product price or quantity total.</div>
+      </div>
+    </div>
+    <form id="popupAgentForm" class="agent-form">
+      <input id="popupAgentInput" autocomplete="off" placeholder="Type a question..." aria-label="Ask Price Agent">
+      <button class="primary-btn" type="submit">Ask</button>
+    </form>
+  </aside>
+
+  <!-- Sale Modal -->
+  <div class="modal hidden" id="saleModal">
+    <div class="modal-content">
+      <button class="close" data-close="saleModal">×</button>
+      <h2>Record Sale</h2>
+      <form id="saleForm">
+        <label>Product <select id="saleProduct" required></select></label>
+        <label>Quantity <input id="saleQuantity" type="number" min="1" value="1" required></label>
+        <label>Selling price per unit <input id="salePrice" type="number" min="0" required></label>
+        <label>Payment method
+          <select id="salePaymentMethod">
+            <option>Cash</option><option value="mtn">MTN MoMo</option><option value="airtel">Airtel Money</option><option>Bank</option><option value="Credit">Credit (pay later)</option>
+          </select>
+        </label>
+        <small class="form-help">For items given on credit, select “Credit” and choose the customer. The unpaid amount is added to their debt.</small>
+        <label id="saleMobileMoneyPhoneField" class="hidden">Mobile Money phone number
+          <input id="saleMobileMoneyPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 0772 123456">
+        </label>
+        <label>Customer responsible for debt <select id="saleCustomer"><option value="">Walk-in customer</option></select></label>
+        <label>Amount paid <input id="salePaid" type="number" min="0" value="0" required></label>
+        <div class="form-total">Total: <strong id="saleTotal">UGX 0</strong></div>
+        <div id="paymentStatus" class="payment-status hidden" role="status" aria-live="polite"></div>
+        <button class="primary-btn full" type="submit">Save Sale</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Expense Modal -->
+  <div class="modal hidden" id="expenseModal">
+    <div class="modal-content">
+      <button class="close" data-close="expenseModal">×</button>
+      <h2>Add Expense</h2>
+      <form id="expenseForm">
+        <label>Category
+          <select id="expenseCategory">
+            <option>Stock/Purchases</option><option>Transport</option><option>Rent</option>
+            <option>Salaries</option><option>Utilities</option><option>Marketing</option>
+            <option>Packaging</option><option>Other</option>
+          </select>
+        </label>
+        <label>Description <input id="expenseDescription" required></label>
+        <label>Amount <input id="expenseAmount" type="number" min="0" required></label>
+        <label>Payment method <select id="expenseMethod"><option>Cash</option><option>Mobile Money</option><option>Bank</option></select></label>
+        <button class="primary-btn full" type="submit">Save Expense</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Customer Modal -->
+  <div class="modal hidden" id="customerModal">
+    <div class="modal-content">
+      <button class="close" data-close="customerModal">×</button>
+      <h2>Add Customer</h2>
+      <form id="customerForm">
+        <label>Name <input id="customerName" required></label>
+        <label>Phone <input id="customerPhone"></label>
+        <button class="primary-btn full" type="submit">Save Customer</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Product Modal -->
+  <div class="modal hidden" id="productModal">
+    <div class="modal-content">
+      <button class="close" data-close="productModal">×</button>
+      <h2>Add Product</h2>
+      <form id="productForm">
+        <label>Product name <input id="productName" required></label>
+        <label>Current stock <input id="productStock" type="number" min="0" required></label>
+        <label>Minimum stock / alert level <input id="productThreshold" type="number" min="0" required></label>
+        <label>Selling price <input id="productPrice" type="number" min="0" required></label>
+        <button class="primary-btn full" type="submit">Save Product</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="expiryModal">
+    <div class="modal-content">
+      <button class="close" data-close="expiryModal">×</button>
+      <h2>Track Expiry Date</h2>
+      <form id="expiryForm">
+        <label>Product name <input id="expiryProductName" required></label>
+        <label>Batch / lot (optional) <input id="expiryBatch"></label>
+        <label>Quantity <input id="expiryQuantity" type="number" min="1" value="1" required></label>
+        <label>Expiry date <input id="expiryDate" type="date" required></label>
+        <button class="primary-btn full" type="submit">Save Tracked Item</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="data.js"></script>
+  <script src="javascript.js"></script>
+</body>
+</html>
+ 

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SME360 — Invoice</title>
+  <link rel="stylesheet" href="../invoice%20style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>SME360</h1>
+      <p>Business invoice</p>
+    </div>
+    <div class="actions">
+      <a class="btn" href="../index.html">Back to SME360</a>
+      <button class="btn primary" onclick="downloadPDF()">Download PDF</button>
+      <button class="btn" onclick="printInvoice()">Print</button>
+      <button class="btn whatsapp" onclick="sendWhatsApp()">WhatsApp</button>
+    </div>
+  </header>
+
+  <main>
+    <article class="invoice-card" id="invoiceArea">
+      <div class="invoice-header">
+        <div>
+          <p class="label">FROM</p>
+          <h2 id="businessName"></h2>
+          <p id="businessAddress"></p>
+          <p id="businessPhone"></p>
+          <p id="businessEmail"></p>
+        </div>
+        <div class="invoice-title">
+          <h1>INVOICE</h1>
+          <p><strong>Invoice No:</strong> <span id="invoiceNo"></span></p>
+          <p><strong>Date:</strong> <span id="invoiceDate"></span></p>
+          <p><strong>Due date:</strong> <span id="dueDate"></span></p>
+        </div>
+      </div>
+
+      <hr>
+
+      <div class="supplier-box">
+        <p class="label">BILL TO</p>
+        <h3 id="supplierName"></h3>
+        <p id="supplierAddress"></p>
+        <p id="supplierPhone"></p>
+        <p id="supplierEmail"></p>
+      </div>
+
+      <table class="invoice-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Description</th>
+            <th>Qty</th>
+            <th>Unit price</th>
+            <th>Amount</th>
+          </tr>
+        </thead>
+        <tbody id="invoiceItems"></tbody>
+      </table>
+
+      <div class="summary">
+        <div class="summary-row"><span>Subtotal</span><strong id="subtotal"></strong></div>
+        <div class="summary-row"><span>Discount</span><strong id="discount"></strong></div>
+        <div class="summary-row"><span>Tax</span><strong id="tax"></strong></div>
+        <div class="summary-row grand-total"><span>Total</span><strong id="grandTotal"></strong></div>
+      </div>
+
+      <div class="notes">
+        <strong>Notes</strong>
+        <p id="invoiceNotes"></p>
+      </div>
+      <div class="footer">Thank you for buying from us.</div>
+    </article>
+  </main>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const draft = JSON.parse(localStorage.getItem("draftInvoiceData") || "null");
+
+      const fmtMoney = (value) => {
+        const num = Number(value || 0);
+        return new Intl.NumberFormat("en-UG", {
+          style: "currency",
+          currency: "UGX"
+        }).format(num);
+      };
+
+      const setText = (id, value) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = value ?? "";
+      };
+
+      const fallback = {
+        businessName: "SME360",
+        businessAddress: "Kampala, Uganda",
+        businessPhone: "+256700000000",
+        businessEmail: "hello@sme360.ug",
+        invoiceNo: "INV-0001",
+        invoiceDate: new Date().toISOString().slice(0, 10),
+        dueDate: new Date(Date.now() + 14 * 86400000).toISOString().slice(0, 10),
+        supplierName: "Customer",
+        supplierAddress: "",
+        supplierPhone: "",
+        supplierEmail: "",
+        notes: "Thank you for buying from us.",
+        subtotal: 0,
+        discount: 0,
+        tax: 0,
+        total: 0,
+        items: [{ name: "Service", description: "Service", qty: 1, unitPrice: 0, amount: 0 }]
+      };
+
+      const data = draft || fallback;
+
+      setText("businessName", data.businessName || fallback.businessName);
+      setText("businessAddress", data.businessAddress || fallback.businessAddress);
+      setText("businessPhone", data.businessPhone || fallback.businessPhone);
+      setText("businessEmail", data.businessEmail || fallback.businessEmail);
+      setText("invoiceNo", data.invoiceNo || fallback.invoiceNo);
+      setText("invoiceDate", data.invoiceDate || fallback.invoiceDate);
+      setText("dueDate", data.dueDate || fallback.dueDate);
+
+      setText("supplierName", data.customerName || data.supplierName || fallback.supplierName);
+      setText("supplierAddress", data.customerAddress || data.supplierAddress || "");
+      setText("supplierPhone", data.customerPhone || data.supplierPhone || "");
+      setText("supplierEmail", data.customerEmail || data.supplierEmail || "");
+      setText("invoiceNotes", data.notes || fallback.notes);
+
+      setText("subtotal", fmtMoney(data.subtotal || 0));
+      setText("discount", fmtMoney(data.discount || 0));
+      setText("tax", fmtMoney(data.tax || 0));
+      setText("grandTotal", fmtMoney(data.total || 0));
+
+      const tbody = document.getElementById("invoiceItems");
+      const items = Array.isArray(data.items) && data.items.length ? data.items : fallback.items;
+
+      if (tbody) {
+        tbody.innerHTML = items.map((item, index) => {
+          const qty = Number(item.qty || 1);
+          const unitPrice = Number(item.unitPrice || item.price || 0);
+          const amount = Number(item.amount || qty * unitPrice);
+
+          return `
+            <tr>
+              <td>${index + 1}</td>
+              <td>${item.description || item.name || "Item"}</td>
+              <td>${qty}</td>
+              <td>${fmtMoney(unitPrice)}</td>
+              <td>${fmtMoney(amount)}</td>
+            </tr>
+          `;
+        }).join("");
+      }
+    });
+  </script>
+
+</body>
+</html>
